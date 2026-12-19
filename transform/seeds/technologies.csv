@@ -1,0 +1,22 @@
+technology_es,technology_en,category,is_renewable,is_dispatchable
+Hidráulica,Hydro,Hydro,true,true
+Turbinación bombeo,Pumped storage,Storage,false,true
+Nuclear,Nuclear,Nuclear,false,false
+Carbón,Coal,Fossil,false,true
+Fuel + Gas,Fuel + gas,Fossil,false,true
+Motores diésel,Diesel engines,Fossil,false,true
+Turbina de gas,Gas turbine,Fossil,false,true
+Turbina de vapor,Steam turbine,Fossil,false,true
+Ciclo combinado,Combined cycle (gas),Fossil,false,true
+Cogeneración,Cogeneration,Fossil,false,true
+Residuos no renovables,Non-renewable waste,Fossil,false,true
+Hidroeólica,Hydro-wind,Hydro,true,false
+Eólica,Wind,Wind,true,false
+Solar fotovoltaica,Solar PV,Solar,true,false
+Solar térmica,Solar thermal,Solar,true,false
+Otras renovables,Other renewables,Other renewables,true,true
+Residuos renovables,Renewable waste,Other renewables,true,true
+Entrega baterías,Battery discharge,Storage,false,true
+Carga baterías,Battery charge,Storage,false,true
+Motor combustión interna,Internal combustion engines,Fossil,false,true
+Biocombustibles,Biofuels,Other renewables,true,true

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+transform/target/
+transform/logs/
+transform/dbt_packages/
+transform/.user.yml
+site/
+.dagster/
+.pytest_cache/
+.ruff_cache/
+*.duckdb
+*.duckdb.wal

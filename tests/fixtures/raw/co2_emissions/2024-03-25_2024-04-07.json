@@ -1,0 +1,259 @@
+{
+ "_meta": {
+  "dataset": "co2_emissions",
+  "endpoint": "/es/datos/generacion/no-renovables-detalle-emisiones-CO2",
+  "time_trunc": "day",
+  "start": "2024-03-25",
+  "end": "2024-04-07",
+  "extracted_at": "2024-04-08T06:00:00+00:00",
+  "synthetic": true
+ },
+ "payload": {
+  "data": {
+   "type": "co2_emissions",
+   "id": "synthetic"
+  },
+  "included": [
+   {
+    "type": "Ciclo combinado",
+    "id": "c0",
+    "attributes": {
+     "title": "Ciclo combinado",
+     "type": null,
+     "values": [
+      {
+       "value": 23881.8,
+       "percentage": null,
+       "datetime": "2024-03-25T00:00:00.000+01:00"
+      },
+      {
+       "value": 26275.2,
+       "percentage": null,
+       "datetime": "2024-03-26T00:00:00.000+01:00"
+      },
+      {
+       "value": 26018.3,
+       "percentage": null,
+       "datetime": "2024-03-27T00:00:00.000+01:00"
+      },
+      {
+       "value": 21444.9,
+       "percentage": null,
+       "datetime": "2024-03-28T00:00:00.000+01:00"
+      },
+      {
+       "value": 25075.8,
+       "percentage": null,
+       "datetime": "2024-03-29T00:00:00.000+01:00"
+      },
+      {
+       "value": 25537.3,
+       "percentage": null,
+       "datetime": "2024-03-30T00:00:00.000+01:00"
+      },
+      {
+       "value": 28501.8,
+       "percentage": null,
+       "datetime": "2024-03-31T00:00:00.000+01:00"
+      },
+      {
+       "value": 27934.2,
+       "percentage": null,
+       "datetime": "2024-04-01T00:00:00.000+02:00"
+      },
+      {
+       "value": 21240.3,
+       "percentage": null,
+       "datetime": "2024-04-02T00:00:00.000+02:00"
+      },
+      {
+       "value": 25949.5,
+       "percentage": null,
+       "datetime": "2024-04-03T00:00:00.000+02:00"
+      },
+      {
+       "value": 23564.8,
+       "percentage": null,
+       "datetime": "2024-04-04T00:00:00.000+02:00"
+      },
+      {
+       "value": 26341.5,
+       "percentage": null,
+       "datetime": "2024-04-05T00:00:00.000+02:00"
+      },
+      {
+       "value": 28526.0,
+       "percentage": null,
+       "datetime": "2024-04-06T00:00:00.000+02:00"
+      },
+      {
+       "value": 27755.9,
+       "percentage": null,
+       "datetime": "2024-04-07T00:00:00.000+02:00"
+      }
+     ]
+    }
+   },
+   {
+    "type": "Cogeneración",
+    "id": "c1",
+    "attributes": {
+     "title": "Cogeneración",
+     "type": null,
+     "values": [
+      {
+       "value": 14155.8,
+       "percentage": null,
+       "datetime": "2024-03-25T00:00:00.000+01:00"
+      },
+      {
+       "value": 18012.2,
+       "percentage": null,
+       "datetime": "2024-03-26T00:00:00.000+01:00"
+      },
+      {
+       "value": 12170.3,
+       "percentage": null,
+       "datetime": "2024-03-27T00:00:00.000+01:00"
+      },
+      {
+       "value": 16536.1,
+       "percentage": null,
+       "datetime": "2024-03-28T00:00:00.000+01:00"
+      },
+      {
+       "value": 13989.8,
+       "percentage": null,
+       "datetime": "2024-03-29T00:00:00.000+01:00"
+      },
+      {
+       "value": 16999.8,
+       "percentage": null,
+       "datetime": "2024-03-30T00:00:00.000+01:00"
+      },
+      {
+       "value": 13648.6,
+       "percentage": null,
+       "datetime": "2024-03-31T00:00:00.000+01:00"
+      },
+      {
+       "value": 16725.9,
+       "percentage": null,
+       "datetime": "2024-04-01T00:00:00.000+02:00"
+      },
+      {
+       "value": 16218.9,
+       "percentage": null,
+       "datetime": "2024-04-02T00:00:00.000+02:00"
+      },
+      {
+       "value": 15046.0,
+       "percentage": null,
+       "datetime": "2024-04-03T00:00:00.000+02:00"
+      },
+      {
+       "value": 15444.1,
+       "percentage": null,
+       "datetime": "2024-04-04T00:00:00.000+02:00"
+      },
+      {
+       "value": 15711.2,
+       "percentage": null,
+       "datetime": "2024-04-05T00:00:00.000+02:00"
+      },
+      {
+       "value": 15480.5,
+       "percentage": null,
+       "datetime": "2024-04-06T00:00:00.000+02:00"
+      },
+      {
+       "value": 15943.3,
+       "percentage": null,
+       "datetime": "2024-04-07T00:00:00.000+02:00"
+      }
+     ]
+    }
+   },
+   {
+    "type": "Residuos no renovables",
+    "id": "c2",
+    "attributes": {
+     "title": "Residuos no renovables",
+     "type": null,
+     "values": [
+      {
+       "value": 550.0,
+       "percentage": null,
+       "datetime": "2024-03-25T00:00:00.000+01:00"
+      },
+      {
+       "value": 435.0,
+       "percentage": null,
+       "datetime": "2024-03-26T00:00:00.000+01:00"
+      },
+      {
+       "value": 561.7,
+       "percentage": null,
+       "datetime": "2024-03-27T00:00:00.000+01:00"
+      },
+      {
+       "value": 441.7,
+       "percentage": null,
+       "datetime": "2024-03-28T00:00:00.000+01:00"
+      },
+      {
+       "value": 489.2,
+       "percentage": null,
+       "datetime": "2024-03-29T00:00:00.000+01:00"
+      },
+      {
+       "value": 416.6,
+       "percentage": null,
+       "datetime": "2024-03-30T00:00:00.000+01:00"
+      },
+      {
+       "value": 475.2,
+       "percentage": null,
+       "datetime": "2024-03-31T00:00:00.000+01:00"
+      },
+      {
+       "value": 531.8,
+       "percentage": null,
+       "datetime": "2024-04-01T00:00:00.000+02:00"
+      },
+      {
+       "value": 573.7,
+       "percentage": null,
+       "datetime": "2024-04-02T00:00:00.000+02:00"
+      },
+      {
+       "value": 433.8,
+       "percentage": null,
+       "datetime": "2024-04-03T00:00:00.000+02:00"
+      },
+      {
+       "value": 410.6,
+       "percentage": null,
+       "datetime": "2024-04-04T00:00:00.000+02:00"
+      },
+      {
+       "value": 517.5,
+       "percentage": null,
+       "datetime": "2024-04-05T00:00:00.000+02:00"
+      },
+      {
+       "value": 499.8,
+       "percentage": null,
+       "datetime": "2024-04-06T00:00:00.000+02:00"
+      },
+      {
+       "value": 389.2,
+       "percentage": null,
+       "datetime": "2024-04-07T00:00:00.000+02:00"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

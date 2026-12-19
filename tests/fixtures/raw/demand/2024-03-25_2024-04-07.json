@@ -1,0 +1,99 @@
+{
+ "_meta": {
+  "dataset": "demand",
+  "endpoint": "/es/datos/demanda/evolucion",
+  "time_trunc": "day",
+  "start": "2024-03-25",
+  "end": "2024-04-07",
+  "extracted_at": "2024-04-08T06:00:00+00:00",
+  "synthetic": true
+ },
+ "payload": {
+  "data": {
+   "type": "demand",
+   "id": "synthetic"
+  },
+  "included": [
+   {
+    "type": "Demanda",
+    "id": "d",
+    "attributes": {
+     "title": "Demanda",
+     "type": null,
+     "values": [
+      {
+       "value": 626106.6,
+       "percentage": null,
+       "datetime": "2024-03-25T00:00:00.000+01:00"
+      },
+      {
+       "value": 696517.5,
+       "percentage": null,
+       "datetime": "2024-03-26T00:00:00.000+01:00"
+      },
+      {
+       "value": 659737.4,
+       "percentage": null,
+       "datetime": "2024-03-27T00:00:00.000+01:00"
+      },
+      {
+       "value": 641189.7,
+       "percentage": null,
+       "datetime": "2024-03-28T00:00:00.000+01:00"
+      },
+      {
+       "value": 647208.2,
+       "percentage": null,
+       "datetime": "2024-03-29T00:00:00.000+01:00"
+      },
+      {
+       "value": 642571.0,
+       "percentage": null,
+       "datetime": "2024-03-30T00:00:00.000+01:00"
+      },
+      {
+       "value": 647905.4,
+       "percentage": null,
+       "datetime": "2024-03-31T00:00:00.000+01:00"
+      },
+      {
+       "value": 619857.3,
+       "percentage": null,
+       "datetime": "2024-04-01T00:00:00.000+02:00"
+      },
+      {
+       "value": 650962.4,
+       "percentage": null,
+       "datetime": "2024-04-02T00:00:00.000+02:00"
+      },
+      {
+       "value": 707645.3,
+       "percentage": null,
+       "datetime": "2024-04-03T00:00:00.000+02:00"
+      },
+      {
+       "value": 625984.2,
+       "percentage": null,
+       "datetime": "2024-04-04T00:00:00.000+02:00"
+      },
+      {
+       "value": 644933.8,
+       "percentage": null,
+       "datetime": "2024-04-05T00:00:00.000+02:00"
+      },
+      {
+       "value": 672056.3,
+       "percentage": null,
+       "datetime": "2024-04-06T00:00:00.000+02:00"
+      },
+      {
+       "value": 619662.2,
+       "percentage": null,
+       "datetime": "2024-04-07T00:00:00.000+02:00"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

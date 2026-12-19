@@ -1,0 +1,7 @@
+ree_energy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('REE_WAREHOUSE_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4

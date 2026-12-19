@@ -1,0 +1,72 @@
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "30 6 * * *" # 07:30/08:30 Madrid, after REE publishes the previous day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      REE_START_DATE: "2022-01-01"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --locked
+
+      # Landed JSON is immutable, so caching it means each run only downloads new windows.
+      - name: Restore landed raw data
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: ree-raw-${{ github.run_id }}
+          restore-keys: ree-raw-
+
+      - name: Extract + load (backfill gaps, then refresh the look-back window)
+        run: |
+          uv run ree-pipeline backfill
+          uv run ree-pipeline incremental
+
+      - name: Transform + data tests
+        run: uv run ree-pipeline transform
+
+      - name: Source freshness
+        working-directory: transform
+        env:
+          REE_WAREHOUSE_PATH: ${{ github.workspace }}/data/warehouse.duckdb
+        run: uv run dbt source freshness --profiles-dir .
+
+      - name: Build dashboard
+        run: uv run ree-pipeline report
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warehouse
+          path: data/warehouse.duckdb
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

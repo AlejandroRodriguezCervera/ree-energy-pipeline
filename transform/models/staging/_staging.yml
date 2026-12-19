@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_ree__market_prices
+    description: Day-ahead spot and PVPC prices at native market granularity.
+    columns:
+      - name: price_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [spot, pvpc]
+              config:
+                severity: warn
+      - name: price_eur_mwh
+        description: EUR/MWh. The Iberian market floor is -500 and the cap 4000 (2026 rules).
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: { min_value: -500, max_value: 4000 }
+
+  - name: stg_ree__generation
+    description: Daily generation by technology, including REE's own "Generación total" row.
+    columns:
+      - name: date_day
+        data_tests: [not_null]
+      - name: generation_mwh
+        data_tests:
+          - accepted_range:
+              arguments: { min_value: -100000 }
+
+  - name: stg_ree__demand
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null, no_date_gaps]
+      - name: demand_mwh
+        data_tests:
+          - not_null
+          - accepted_range:
+              arguments: { min_value: 300000, max_value: 1200000 }
+
+  - name: stg_ree__co2_emissions
+    columns:
+      - name: emissions_tco2
+        data_tests:
+          - accepted_range:
+              arguments: { min_value: 0 }

@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: ree
+    schema: raw
+    description: Long-format observations landed from the REE REData API by the Python loader.
+    tables:
+      - name: ree_observations
+        loaded_at_field: ts_utc
+        freshness:
+          warn_after: { count: 3, period: day }
+          error_after: { count: 10, period: day }
+        columns:
+          - name: dataset
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [market_prices, generation_mix, demand, co2_emissions]
+          - name: ts_utc
+            data_tests: [not_null]
+        data_tests:
+          - dbt_utils_free_unique_combination:
+              arguments:
+                columns: [dataset, series_id, ts_utc]

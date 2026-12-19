@@ -1,0 +1,18 @@
+version: 2
+seeds:
+  - name: technologies
+    description: >
+      Hand-curated mapping of REE technology names (Spanish, as returned by the API) to
+      English labels and analytical groupings.
+    config:
+      column_types:
+        is_renewable: boolean
+        is_dispatchable: boolean
+    columns:
+      - name: technology_es
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Hydro, Storage, Nuclear, Fossil, Wind, Solar, Other renewables]

@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar spanning the loaded history.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null, no_date_gaps]
+
+  - name: fct_prices_hourly
+    description: >
+      One row per hour (UTC grain, local labels). Spot = OMIE day-ahead price for Spain;
+      PVPC = regulated retail tariff energy term published by REE.
+    columns:
+      - name: hour_utc
+        data_tests: [unique, not_null]
+      - name: hour_of_day
+        data_tests:
+          - accepted_range:
+              arguments: { min_value: 0, max_value: 23 }
+
+  - name: fct_generation_daily
+    description: Daily generation per technology with English labels and categories.
+    data_tests:
+      - dbt_utils_free_unique_combination:
+          arguments:
+            columns: [date_day, technology_es]
+    columns:
+      - name: share_of_generation
+        data_tests:
+          - accepted_range:
+              arguments: { min_value: 0, max_value: 1 }
+      - name: is_mapped
+        description: False when REE returned a technology missing from the seed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true]
+              config:
+                severity: warn
+
+  - name: fct_market_daily
+    description: Daily wide table joining prices, demand, generation mix and emissions.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+      - name: renewable_share
+        data_tests:
+          - accepted_range:
+              arguments: { min_value: 0, max_value: 1 }
+      - name: carbon_intensity_g_kwh
+        data_tests:
+          - accepted_range:
+              arguments: { min_value: 0, max_value: 1000 }
+
+  - name: mart_market_monthly
+    description: Monthly roll-up used for the headline charts.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
